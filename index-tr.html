@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seyid Arda Zeybek - CV</title>
+  <style>
+    /* Static, unsubsetted Inter. A variable font is embedded in the PDF as Type3, and
+       latin / latin-ext subsets switch fonts mid-word on Turkish letters (ğ, ş, İ), which
+       makes some ATS parsers split words ("E ğ itim"). One full file per weight avoids both. */
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: block; src: url("https://cdn.jsdelivr.net/npm/inter-ui@4.1.1/web/Inter-Regular.woff2") format("woff2"); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: block; src: url("https://cdn.jsdelivr.net/npm/inter-ui@4.1.1/web/Inter-Medium.woff2") format("woff2"); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: block; src: url("https://cdn.jsdelivr.net/npm/inter-ui@4.1.1/web/Inter-SemiBold.woff2") format("woff2"); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: block; src: url("https://cdn.jsdelivr.net/npm/inter-ui@4.1.1/web/Inter-Bold.woff2") format("woff2"); }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #1d4ed8;
+      --ink: #111827;
+      --body: #1f2937;
+      --muted: #4b5563;
+      --rule: #d1d5db;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--body);
+      background-color: #f1f5f9;
+      line-height: 1.38;
+      padding: 32px 16px;
+      -webkit-font-smoothing: antialiased;
+      /* Inter's contextual alternates (raised "(" before capitals, "–" between digits, "+" before
+         digits...) are glyphs with no Unicode mapping, so they turn into garbage in the PDF text layer. */
+      font-feature-settings: "calt" 0, "liga" 0;
+    }
+
+    /* ---------- A4 page ---------- */
+    .cv-page {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 40px 48px 44px;
+      box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.10), 0 4px 6px -4px rgb(0 0 0 / 0.10);
+      border-radius: 6px;
+    }
+
+    /* ---------- Header ---------- */
+    header { text-align: center; margin-bottom: 12px; }
+    header h1 {
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      margin-bottom: 2px;
+    }
+    header .headline {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .contact-info + .contact-info { margin-top: 3px; }
+    .contact-info .ci {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .contact-info svg {
+      width: 11px;
+      height: 11px;
+      flex: 0 0 11px;
+      stroke: var(--muted);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .contact-info svg.filled { fill: var(--muted); stroke: none; }
+    .contact-info a { color: var(--accent); text-decoration: none; }
+    .contact-info a:hover { text-decoration: underline; }
+    .contact-info .divider { color: var(--rule); }
+
+    /* ---------- Sections ---------- */
+    section { margin-bottom: 11px; }
+    section:last-of-type { margin-bottom: 0; }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      border-bottom: 1.2px solid var(--accent);
+      padding-bottom: 2px;
+      margin-bottom: 6px;
+    }
+
+    .summary-text {
+      font-size: 12.8px;
+      color: var(--body);
+    }
+    .summary-text strong { font-weight: 600; color: var(--ink); }
+
+    /* ---------- Experience / project blocks ---------- */
+    .item-block { margin-bottom: 9px; }
+    .item-block:last-child { margin-bottom: 0; }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .item-title {
+      font-size: 13.4px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .item-meta {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .item-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .item-context {
+      font-size: 12.6px;
+      color: var(--body);
+    }
+    .item-context strong { font-weight: 600; color: var(--ink); }
+    .item-stack {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    /* ---------- Grouped bullets inside a job ---------- */
+    .sub-block { margin-top: 6px; }
+    .sub-head {
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 1px;
+      break-after: avoid;
+    }
+
+    /* ---------- Bullets ----------
+       Native list markers on purpose: a positioned <li> (or an absolutely placed ::before
+       bullet) is painted after all in-flow content, which scrambles the PDF text order. */
+    ul.bullet-list { list-style: disc outside; padding-left: 15px; }
+    ul.bullet-list li {
+      font-size: 12.8px;
+      color: var(--body);
+      padding-left: 1px;
+      margin-bottom: 2px;
+      break-inside: avoid;
+    }
+    ul.bullet-list li:last-child { margin-bottom: 0; }
+    ul.bullet-list li::marker { color: var(--accent); }
+    ul.bullet-list li strong { font-weight: 600; color: var(--ink); }
+
+    .nw { white-space: nowrap; }
+    .name-link { color: inherit; text-decoration: none; }
+    .also { font-size: 12.6px; color: var(--body); margin-top: 4px; }
+    .also strong { font-weight: 600; color: var(--ink); }
+
+    .repo-link {
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .repo-link:hover { text-decoration: underline; }
+
+    /* ---------- Skills table ---------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      row-gap: 3px;
+      column-gap: 16px;
+      font-size: 12.6px;
+    }
+    .skills-grid dt {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .skills-grid dd { color: var(--body); }
+
+    /* ---------- Print (A4 PDF export) ---------- */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .cv-page {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+        margin: 0;
+        border-radius: 0;
+      }
+      @page { size: A4; margin: 8mm 14mm; }
+      a { text-decoration: none !important; }
+      .section-title { break-after: avoid; }
+      .item-header, .item-stack { break-after: avoid; }
+      .skills-grid dt, .skills-grid dd { break-inside: avoid; }
+      .page-break { break-before: page; }
+      section { margin-bottom: 9px; }
+      .item-block { margin-bottom: 6px; }
+      ul.bullet-list li { margin-bottom: 1px; }
+      /* Roomier print layout: two lighter pages instead of two crowded ones. */
+      body { line-height: 1.48; }
+      .summary-text, ul.bullet-list li, .item-context { font-size: 13.4px; }
+      .skills-grid { font-size: 13.2px; row-gap: 5px; }
+      .item-title { font-size: 14px; }
+      section { margin-bottom: 16px; }
+      .item-block { margin-bottom: 11px; }
+      ul.bullet-list li { margin-bottom: 4px; }
+      .section-title { margin-bottom: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cv-page">
+
+    <!-- ============ BAŞLIK ============ -->
+    <header>
+      <h1>Seyid Arda Zeybek</h1>
+      <p class="headline">Full Stack Geliştirici &middot; LLM Sistemleri</p>
+      <div class="contact-info">
+        <span class="ci">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          İzmir, Türkiye
+        </span>
+        <span class="divider">|</span>
+        <span class="ci">
+          <svg viewBox="0 0 24 24"><path d="M4 5c0-.6.4-1 1-1h3l2 5-2.2 1.3a12 12 0 005.9 5.9L15 14l5 2v3c0 .6-.4 1-1 1A15 15 0 014 5z"/></svg>
+          <a href="tel:+905438895548" style="color:inherit;text-decoration:none">+90 543 889 55 48</a>
+        </span>
+        <span class="divider">|</span>
+        <span class="ci">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 12.5l8.5-6"/></svg>
+          <a href="mailto:ardazybk18@gmail.com">ardazybk18@gmail.com</a>
+        </span>
+      </div>
+      <div class="contact-info">
+        <span class="ci">
+          <svg class="filled" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.6 2 12.3c0 4.5 2.9 8.3 6.8 9.7.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.4-3.4-1.4-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.3 1.1 2.9.9.1-.7.3-1.1.6-1.4-2.2-.3-4.6-1.2-4.6-5.1 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9 9 0 015 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.8-4.6 5.1.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10.3 10.3 0 0022 12.3C22 6.6 17.5 2 12 2z"/></svg>
+          <a href="https://github.com/ardazeybek-dev" target="_blank">github.com/ardazeybek-dev</a>
+        </span>
+        <span class="divider">|</span>
+        <span class="ci">
+          <svg class="filled" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.35c0-1.28-.02-2.92-1.78-2.92-1.78 0-2.05 1.39-2.05 2.83V21H9z"/></svg>
+          <a href="https://www.linkedin.com/in/seyid-arda-zeybek" target="_blank">linkedin.com/in/seyid-arda-zeybek</a>
+        </span>
+      </div>
+    </header>
+
+    <!-- ============ ÖZET ============ -->
+    <section>
+      <div class="section-title">Özet</div>
+      <p class="summary-text">
+        <strong>AI-native</strong> full stack geliştiriciyim: canlıda çalışan LLM sistemleri kuruyor, her gün yapay zekâ ajanlarıyla
+        kod yazıyorum; değişiklikleri test ve CI ile doğruluyorum. Tech Talent Space'te firmaların kullandığı
+        yapay zekâ destekli işe alım ve İK platformu <strong>Qalentis</strong>'i geliştiriyorum; odağım firmalar arası
+        izolasyon, güvenlik ve denetlenebilir, önyargı testli LLM puanlaması. App Store ve Google Play'de
+        yayında bir 3D oyunum var.
+      </p>
+    </section>
+
+    <!-- ============ DENEYİM ============ -->
+    <section>
+      <div class="section-title">Profesyonel Deneyim</div>
+
+      <div class="item-block">
+        <div class="item-header">
+          <span class="item-title">Yazılım Geliştirici &mdash; Tech Talent Space</span>
+          <span class="item-meta">06/2026 &ndash; Halen</span>
+        </div>
+        <div class="item-subtitle">İzmir (Hibrit) &middot; Stajyerlikten bir ay sonra Yazılım Geliştiriciliğe terfi</div>
+        <p class="item-context">
+          <a class="name-link" href="https://www.qahirescout.com" target="_blank"><strong>Qalentis</strong></a>
+          &mdash; yapay zekâ destekli işe alım ve İK platformu: sınav, CV analizi, video mülakat, ATS ve performans değerlendirme.
+          15 Node.js mikroservisi, PostgreSQL (Supabase), React + TypeScript.
+        </p>
+        <ul class="bullet-list">
+          <li>Aday sınavları için <strong>denetlenebilir yapay zekâ puanlaması</strong> tasarladım: LLM ölçütü değerlendiriyor, puanı kod hesaplıyor; doğru çözen adaya <strong>850 yerine 617</strong> verdiren hatalı cevap anahtarlarını yakaladım.</li>
+          <li>Yapay zekâ puanlamasını <strong>adil ve açıklanabilir</strong> yaptım: aynı cevabı yalnızca ad, okul, şehir ya da yaş değiştirerek yeniden puanlayan önyargı testi (ISO 42001) kurdum, doğru şıkkın hep en uzun şık olduğu soruları düzelttim (işaretli ücretli test <strong>16 &rarr; 0</strong>), İK'ya her ölçütü gerekçeyle değiştirme yetkisi verdim.</li>
+          <li>Firma ajanlarının bağlandığı <strong>MCP sunucusunu (110 araç)</strong> güvenli hâle getirdim: PKCE'li OAuth, kritik işlemlerde insan onayı, prompt injection taraması (31/31 test); token maliyetini <strong>%39&ndash;86</strong> düşürdüm.</li>
+          <li>Bireysel kullanıcılar için <strong>ilana göre CV</strong> ürününü çıkardım; ikinci bir LLM kontrolü uydurma bilgiyi eliyor. Altı modeli karşılaştırıp analiz başı maliyeti <strong>0,97 $'dan 0,46 $'a</strong> indirdim.</li>
+          <li><strong>Çevrim içi sınav gözetimi</strong> geliştirdim (kamera, ses, 11 dilde izole kod çalıştırma); sekme kapansa ya da tarayıcı çökse de aday cevaplarını ve süresini kaybetmiyor.</li>
+          <li><strong>533 API endpoint'inde beş tur güvenlik incelemesi</strong> yaptım (OWASP API Top 10: IDOR, yetki yükseltme, mass assignment); hatalı isteklerden kaynaklanan çökmeleri <strong>17'den 0'a</strong> indirdim.</li>
+          <li>Ürünü <strong>dört dile</strong> taşıdım (TR/EN/DE/NL, 11.000+ anahtar); eski daldan çıkan yayınlar çevirileri canlıda üç kez silince bunu engelleyen CI korumaları ekledim.</li>
+          <li><strong>Qalentis HR mobil uygulamasının</strong> backend'ini kurdum: token tabanlı güvenli oturum, anlık bildirim (APNs/FCM), kendi sunucumuzdan uygulama içi güncelleme ve QR ile giriş-çıkış.</li>
+          <li>Ayrıca restoran sipariş platformu <strong>Rentorez</strong>'in Electron masaüstü uygulamasını ve tatil/yat platformu <a class="name-link" href="https://tts.tatiloley.com" target="_blank"><strong>Tatiloley</strong></a>'in frontend özelliklerini geliştirdim.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ YETKİNLİKLER ============ -->
+    <section>
+      <div class="section-title">Teknik Yetkinlikler</div>
+      <dl class="skills-grid">
+        <dt>Programlama Dilleri</dt>
+        <dd>TypeScript, JavaScript, Python, C#, SQL</dd>
+
+        <dt>Frontend</dt>
+        <dd>React, Next.js, Tailwind CSS, TanStack Query</dd>
+
+        <dt>Backend</dt>
+        <dd>Node.js, Express, PHP, REST API, mikroservisler, OAuth 2.0, <span class="nw">multi-tenant</span> mimari</dd>
+
+        <dt>Oyun Geliştirme</dt>
+        <dd>Unity (C#)</dd>
+
+        <dt>Veri</dt>
+        <dd>PostgreSQL, Supabase, Redis, RabbitMQ</dd>
+
+        <dt>Yapay Zekâ / LLM</dt>
+        <dd>Claude, OpenAI, Gemini, LLM değerlendirme, RAG, MCP, prompt injection savunması</dd>
+
+        <dt>Güvenlik ve Test</dt>
+        <dd>OWASP API Top 10, KVKK / GDPR; Playwright, Vitest, Jest</dd>
+
+        <dt>DevOps</dt>
+        <dd>Docker, GitHub Actions, Nginx, Prometheus, Grafana</dd>
+
+        <dt>Diller</dt>
+        <dd>Türkçe (ana dil), İngilizce (B1, orta düzey &mdash; gelişiyor)</dd>
+      </dl>
+    </section>
+
+    <!-- ============ PROJELER ============ -->
+    <section class="page-break">
+      <div class="section-title">Projeler &middot; <a class="repo-link" href="https://github.com/ardazeybek-dev" target="_blank">github.com/ardazeybek-dev</a></div>
+
+      <div class="item-block">
+        <div class="item-header">
+          <span class="item-title"><a class="name-link" href="https://ardazeybek-dev.github.io/simit-martisi/" target="_blank">Simit Martısı</a> &mdash; 3D Mobil ve Tarayıcı Oyunu &middot; <a class="name-link" href="https://apps.apple.com/app/id6838064190" target="_blank">App Store</a> &middot; <a class="name-link" href="https://play.google.com/store/apps/details?id=com.simitmartisi.game" target="_blank">Google Play</a></span>
+          <span class="item-meta">10/2026 &ndash; Halen</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Dokuz Türk kıyı şehrinde geçen, tek parmakla oynanan 3D sonsuz uçuş oyununu geliştirip <strong>App Store ve Google Play'de yayınladım</strong>; tarayıcıda çevrimdışı da oynanıyor, 20 dil destekliyor. Tüm 3D modeller kodla üretiliyor, müzik ve sesler anlık sentezleniyor.</li>
+          <li>Genel ve haftalık <strong>liderlik tablosu</strong> (Supabase), mağaza onayı beklemeden düzeltme gönderen <strong>uygulama içi güncelleme</strong> ve kusursuz oynayan sanal bir oyuncuyla her rotanın bitirilebildiğini kanıtlayan test ekledim.</li>
+        </ul>
+      </div>
+
+      <div class="item-block">
+        <div class="item-header">
+          <span class="item-title"><a class="name-link" href="https://ardazeybek-dev.github.io/microservice-management-panel/" target="_blank">Yapay Zekâ Entegre Mikroservis Yönetim Paneli</a></span>
+          <span class="item-meta">06/2026 &ndash; 08/2026</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Next.js, Express ve PostgreSQL ile mikroservis yönetim paneli geliştirdim: yetkiler her istekte veritabanından kontrol ediliyor (<strong>rol tabanlı erişim</strong>), servisler RabbitMQ ile haberleşiyor, <strong>RAG asistanı</strong> yalnızca kaynak göstererek cevap veriyor; CI'da 99 entegrasyon testi.</li>
+        </ul>
+      </div>
+
+      <div class="item-block">
+        <div class="item-header">
+          <span class="item-title"><a class="name-link" href="https://130-94-1-165.sslip.io" target="_blank">Cihaz Servis Merkezi</a> &mdash; ASP.NET Core ve SQL Server</span>
+          <span class="item-meta">11/2026</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Ölçüm cihazları için servis portalı (<strong>ASP.NET Core 10, EF Core, SQL Server</strong>): seri numarasıyla garanti sorgusu ve istek sınırlama, e-posta bildirimli servis talebi, durum yönetimi için yönetim paneli.</li>
+          <li>İleri sarılamayan eğitim videoları, quiz ve <strong>karekodla doğrulanan sertifika</strong>; demo verileri her gece sıfırlanıyor.</li>
+        </ul>
+      </div>
+
+      <div class="item-block">
+        <div class="item-header">
+          <span class="item-title">Türkiye Geliştirici Araç Seti &mdash; PyPI ve npm'de 8 Kütüphane</span>
+          <span class="item-meta">07/2026 &ndash; 11/2026</span>
+        </div>
+        <ul class="bullet-list">
+          <li><a class="name-link" href="https://pypi.org/project/kvkk/" target="_blank"><strong>kvkk</strong></a> kod ve loglardaki Türkçe kişisel veriyi (TCKN, IBAN, kart numarası) bulup maskeliyor, eşleşmeleri checksum ile doğruluyor (342 test).</li>
+          <li><a class="name-link" href="https://pypi.org/project/efatura-tr/" target="_blank"><strong>efatura-tr</strong></a> e-Fatura XML'ini okuyup toplamların tuttuğunu denetliyor; GİB'in kendi 30 örnek faturasının 8'inde gerçek hata buldu. Diğerleri adres, banka ekstresi, resmi tatil, Türkçe harf ve kimlik verisini işliyor.</li>
+        </ul>
+      </div>
+      <div class="item-block">
+        <div class="item-header">
+          <span class="item-title">Masaüstü Araçlar &mdash; <a class="name-link" href="https://github.com/ardazeybek-dev/forum-arastirma" target="_blank">forum-arastirma</a> &middot; <a class="name-link" href="https://github.com/ardazeybek-dev/fastkeys-pano" target="_blank">fastkeys-pano</a></span>
+          <span class="item-meta">10/2026</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Reddit, Hacker News ve Türk forumlarında eşleşen konuların <strong>tüm yorumlarını toplayan</strong> Python aracı: tekrarları ve botları ayıklıyor, Word ve HTML rapor üretiyor, arka planda yeni yorumları takip ediyor.</li>
+          <li>Prompt kısayollarını tek ekranda gösteren <strong>Windows panosu</strong> (Python, WebView2); FastKeys veri dosyasını okuyup yazıyor.</li>
+        </ul>
+      </div>
+
+      <div class="item-block">
+        <div class="item-header">
+          <span class="item-title">3D Sosyal Oyun &mdash; Unity (C#)</span>
+          <span class="item-meta">12/2026 &ndash; Halen</span>
+        </div>
+        <ul class="bullet-list">
+          <li>Android için odalarda gezilen 3D sosyal oyun geliştiriyorum: karakterler, joystick ile hareket, oturma ve dans animasyonları, sohbet balonları.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SERTİFİKALAR ============ -->
+    <section>
+      <div class="section-title">Sertifikalar (2026) &middot; <a class="repo-link" href="https://www.linkedin.com/in/seyid-arda-zeybek/details/certifications/" target="_blank">20'si LinkedIn'de doğrulanabilir</a></div>
+      <dl class="skills-grid">
+        <dt>Anthropic</dt>
+        <dd>Claude Code in Action, Model Context Protocol: Advanced Topics, Building Effective <span class="nw">Human-Agent</span> Teams, AI Fluency (+2)</dd>
+
+        <dt>Kaggle</dt>
+        <dd>Intermediate Machine Learning, Intro to Machine Learning, Data Visualization, Pandas, Intro to SQL, Python</dd>
+
+        <dt>Google Cloud</dt>
+        <dd>Introduction to Large Language Models, Transformer Models and BERT, Attention Mechanism, Responsible AI (+4)</dd>
+      </dl>
+    </section>
+
+    <!-- ============ EĞİTİM ============ -->
+    <section>
+      <div class="section-title">Eğitim</div>
+      <div class="item-block">
+        <div class="item-header">
+          <span class="item-title">Bilgisayar Programcılığı (Ön Lisans) &mdash; Ege Üniversitesi</span>
+          <span class="item-meta">2024 &ndash; 2026</span>
+        </div>
+        <div class="item-subtitle">Mezun &middot; GNO 3,39 / 4,00</div>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>
