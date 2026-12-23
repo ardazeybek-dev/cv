@@ -1,6 +1,6 @@
 # CV — Seyid Arda Zeybek
 
-Backend-focused software developer (Java / Spring Boot, .NET, Python, Go, Rust).
+Full stack developer working on LLM systems (TypeScript, Node.js, React, PostgreSQL, Python).
 
 - **English PDF:** [Seyid-Arda-Zeybek-CV-EN.pdf](Seyid-Arda-Zeybek-CV-EN.pdf)
 - **Turkish PDF:** [Seyid-Arda-Zeybek-CV-TR.pdf](Seyid-Arda-Zeybek-CV-TR.pdf)
