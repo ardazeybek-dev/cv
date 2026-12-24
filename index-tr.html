@@ -296,7 +296,7 @@
         <ul class="bullet-list">
           <li>Aday sınavları için <strong>denetlenebilir yapay zekâ puanlaması</strong> tasarladım: LLM ölçütü değerlendiriyor, puanı kod hesaplıyor; doğru çözen adaya <strong>850 yerine 617</strong> verdiren hatalı cevap anahtarlarını yakaladım.</li>
           <li>Yapay zekâ puanlamasını <strong>adil ve açıklanabilir</strong> yaptım: aynı cevabı yalnızca ad, okul, şehir ya da yaş değiştirerek yeniden puanlayan önyargı testi (ISO 42001) kurdum, doğru şıkkın hep en uzun şık olduğu soruları düzelttim (işaretli ücretli test <strong>16 &rarr; 0</strong>), İK'ya her ölçütü gerekçeyle değiştirme yetkisi verdim.</li>
-          <li>Firma ajanlarının bağlandığı <strong>MCP sunucusunu (110 araç)</strong> güvenli hâle getirdim: PKCE'li OAuth, kritik işlemlerde insan onayı, prompt injection taraması (31/31 test); token maliyetini <strong>%39&ndash;86</strong> düşürdüm.</li>
+          <li>Firma ajanlarının bağlandığı <strong>MCP sunucusunu (110 araç)</strong> güvenli hâle getirdim: PKCE'li OAuth, kritik işlemlerde insan onayı, prompt injection taraması (31/31 test); araç listesi token'ı <strong>%39&ndash;86</strong> azaldı.</li>
           <li>Bireysel kullanıcılar için <strong>ilana göre CV</strong> ürününü çıkardım; ikinci bir LLM kontrolü uydurma bilgiyi eliyor. Altı modeli karşılaştırıp analiz başı maliyeti <strong>0,97 $'dan 0,46 $'a</strong> indirdim.</li>
           <li><strong>Çevrim içi sınav gözetimi</strong> geliştirdim (kamera, ses, 11 dilde izole kod çalıştırma); sekme kapansa ya da tarayıcı çökse de aday cevaplarını ve süresini kaybetmiyor.</li>
           <li><strong>533 API endpoint'inde güvenlik incelemesi ve iki tur iç sızma testi</strong> yaptım (OWASP API Top 10, npm audit, gitleaks, semgrep): çökmeleri <strong>17'den 0'a</strong> indirdim, AES-GCM açığını kapattım, firmalar arası sızıntı <strong>0</strong>.</li>
@@ -407,12 +407,13 @@
       </div>
       <div class="item-block">
         <div class="item-header">
-          <span class="item-title">Açık Kaynak Katkı &mdash; <a class="name-link" href="https://github.com/symfony/symfony/pull/70036" target="_blank">Symfony</a> &middot; <a class="name-link" href="https://github.com/OpsiMate/OpsiMate" target="_blank">OpsiMate</a></span>
+          <span class="item-title">Açık Kaynak Katkı &mdash; <a class="name-link" href="https://github.com/symfony/symfony/pull/70036" target="_blank">Symfony</a> &middot; <a class="name-link" href="https://github.com/visgl/deck.gl/pull/11839" target="_blank">deck.gl</a> &middot; <a class="name-link" href="https://github.com/OpsiMate/OpsiMate" target="_blank">OpsiMate</a></span>
           <span class="item-meta">12/2026</span>
         </div>
         <ul class="bullet-list">
           <li><strong>Symfony</strong> (PHP framework): Lock bileşeninin veritabanı depolarında deadlock yönetimini düzelten PR'ım birleştirildi; yarışan süreçler hata vermek yerine yeniden deniyor.</li>
-          <li><strong>OpsiMate</strong> (TypeScript, React): kullanılmayan kodu temizleyen ve ayar bileşenlerini ayıran iki PR'ım birleştirildi.</li>
+          <li><strong>deck.gl</strong> (TypeScript, WebGPU): WebGPU'da çizilmeyen geçişli katmanları düzelten PR'ım birleştirildi.</li>
+          <li><strong>OpsiMate</strong> (TypeScript, React): bileşenleri temizleyen ve ayıran iki PR'ım birleştirildi.</li>
         </ul>
       </div>
     </section>

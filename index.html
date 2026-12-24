@@ -295,7 +295,7 @@
         <ul class="bullet-list">
           <li>Designed an <strong>auditable AI scoring system</strong> for candidate assessments: the LLM judges each criterion, code computes the score; caught faulty answer keys that scored a fully correct candidate <strong>617 instead of 850</strong>.</li>
           <li>Made AI scoring <strong>fair and explainable</strong>: built a bias test (ISO 42001) that re-scores the same answer with only the name, school, city or age changed, fixed AI-written questions where the longest option was usually correct (flagged paid tests <strong>16 &rarr; 0</strong>) and let HR override each AI criterion with a reason.</li>
-          <li>Secured the <strong>MCP server (110 tools)</strong> that companies' AI agents use: OAuth with PKCE, human approval for decision and delete actions, prompt-injection screening (31/31 attack tests); cut token cost by <strong>39&ndash;86%</strong>.</li>
+          <li>Secured the <strong>MCP server (110 tools)</strong> that companies' AI agents use: OAuth with PKCE, human approval for decision and delete actions, injection screening (31/31 tests); cut tool-list tokens by <strong>39&ndash;86%</strong>.</li>
           <li>Launched a consumer <strong>job-tailored CV</strong> product with a second LLM check that removes invented facts; benchmarked six models and cut the cost per run from <strong>$0.97 to $0.46</strong>.</li>
           <li>Built <strong>online exam proctoring</strong> (camera, audio, sandboxed code in 11 languages) so that a closed tab or crashed browser no longer costs a candidate their answers or time.</li>
           <li>Ran <strong>security reviews and two internal penetration tests across 533 API endpoints</strong> (OWASP API Top 10, npm audit, gitleaks, semgrep): cut crashes <strong>from 17 to 0</strong>, fixed an AES-GCM flaw, <strong>zero</strong> cross-tenant leaks.</li>
@@ -406,12 +406,13 @@
       </div>
       <div class="item-block">
         <div class="item-header">
-          <span class="item-title">Open Source &mdash; <a class="name-link" href="https://github.com/symfony/symfony/pull/70036" target="_blank">Symfony</a> &middot; <a class="name-link" href="https://github.com/OpsiMate/OpsiMate" target="_blank">OpsiMate</a></span>
+          <span class="item-title">Open Source &mdash; <a class="name-link" href="https://github.com/symfony/symfony/pull/70036" target="_blank">Symfony</a> &middot; <a class="name-link" href="https://github.com/visgl/deck.gl/pull/11839" target="_blank">deck.gl</a> &middot; <a class="name-link" href="https://github.com/OpsiMate/OpsiMate" target="_blank">OpsiMate</a></span>
           <span class="item-meta">12/2026</span>
         </div>
         <ul class="bullet-list">
           <li><strong>Symfony</strong> (PHP framework): merged a fix for deadlock handling in the Lock component's database stores, so competing processes retry instead of failing.</li>
-          <li><strong>OpsiMate</strong> (TypeScript, React): two merged pull requests that removed dead code and split settings-page components into modules.</li>
+          <li><strong>deck.gl</strong> (TypeScript, WebGPU): merged a fix for layers with transitions crashing on WebGPU.</li>
+          <li><strong>OpsiMate</strong> (TypeScript, React): two merged pull requests that cleaned up and modularised components.</li>
         </ul>
       </div>
     </section>
