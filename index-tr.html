@@ -324,7 +324,7 @@
         <dd>Unity 6 (C#), Three.js, WebGL</dd>
 
         <dt>Veri</dt>
-        <dd>PostgreSQL, SQL Server, Supabase, Redis, RabbitMQ</dd>
+        <dd>PostgreSQL, pgvector, SQL Server, Supabase, Redis, RabbitMQ</dd>
 
         <dt>Yapay Zekâ / LLM</dt>
         <dd>Claude, OpenAI, Gemini, LLM değerlendirme, RAG, MCP, prompt injection savunması</dd>
@@ -333,7 +333,7 @@
         <dd>OWASP API Top 10, KVKK / GDPR; Playwright, Vitest, Jest</dd>
 
         <dt>DevOps</dt>
-        <dd>Docker, GitHub Actions, Nginx, Prometheus, Grafana</dd>
+        <dd>Docker, Kubernetes (kind), GitHub Actions, Nginx, Prometheus, Grafana</dd>
 
         <dt>Diller</dt>
         <dd>Türkçe (ana dil), İngilizce (B1, orta düzey &mdash; gelişiyor)</dd>
@@ -351,7 +351,7 @@
         </div>
         <ul class="bullet-list">
           <li>10 ülkede 35 şehirde geçen, tek parmakla oynanan 3D sonsuz uçuş oyununu geliştirip <strong>App Store ve Google Play'de yayınladım</strong>; tarayıcıda çevrimdışı da oynanıyor, 20 dil destekliyor. Tüm 3D modeller kodla üretiliyor, müzik ve sesler anlık sentezleniyor.</li>
-          <li>Genel ve haftalık <strong>liderlik tablosu</strong> (Supabase), mağaza onayı beklemeden düzeltme gönderen <strong>uygulama içi güncelleme</strong> ve kusursuz oynayan sanal bir oyuncuyla her rotanın bitirilebildiğini kanıtlayan test ekledim.</li>
+          <li>Genel ve haftalık <strong>liderlik tablosu</strong> (Supabase), <strong>uygulama içi güncelleme</strong>, <strong>GitHub Actions</strong> ile imzalanıp TestFlight'a giden iOS paketi ve kusursuz oynayan sanal bir oyuncuyla her rotanın bitirilebildiğini kanıtlayan test ekledim.</li>
         </ul>
       </div>
 
@@ -361,7 +361,7 @@
           <span class="item-meta">06/2026 &ndash; 08/2026</span>
         </div>
         <ul class="bullet-list">
-          <li>Next.js, Express ve PostgreSQL ile mikroservis yönetim paneli geliştirdim: yetkiler her istekte veritabanından kontrol ediliyor (<strong>rol tabanlı erişim</strong>), servisler RabbitMQ ile haberleşiyor, <strong>RAG asistanı</strong> yalnız kaynak göstererek cevaplıyor; CI'da 99 entegrasyon testi.</li>
+          <li>Next.js, Express ve PostgreSQL ile mikroservis yönetim paneli geliştirdim: yetkiler her istekte veritabanından kontrol ediliyor (<strong>rol tabanlı erişim</strong>), servisler RabbitMQ ile haberleşiyor, <strong>RAG asistanı</strong> (embedding, pgvector) yalnız kaynak göstererek cevaplıyor; CI 126 entegrasyon testini koşuyor ve paneli deneme amaçlı bir <strong>Kubernetes</strong> kümesine kuruyor.</li>
         </ul>
       </div>
 
@@ -382,7 +382,7 @@
           <span class="item-meta">07/2026 &ndash; 11/2026</span>
         </div>
         <ul class="bullet-list">
-          <li><a class="name-link" href="https://pypi.org/project/kvkk/" target="_blank"><strong>kvkk</strong></a> kod ve loglardaki Türkçe kişisel veriyi (TCKN, IBAN, kart numarası) bulup maskeliyor, eşleşmeleri checksum ile doğruluyor (342 test).</li>
+          <li><a class="name-link" href="https://pypi.org/project/kvkk/" target="_blank"><strong>kvkk</strong></a> kod ve loglardaki Türkçe kişisel veriyi (TCKN, IBAN, kart numarası) bulup maskeliyor, eşleşmeleri checksum ile doğruluyor (377 test).</li>
           <li><a class="name-link" href="https://pypi.org/project/efatura-tr/" target="_blank"><strong>efatura-tr</strong></a> e-Fatura XML'ini okuyup toplamların tuttuğunu denetliyor; GİB'in kendi 30 örnek faturasının 8'inde gerçek hata buldu. Diğerleri adres, banka ekstresi, resmi tatil, Türkçe harf ve kimlik verisini işliyor.</li>
         </ul>
       </div>
